@@ -92,8 +92,20 @@ form#co2Form {
 form#co2Form h2,
 form#co2Form #formDesc,
 form#co2Form fieldset,
-form#co2Form button[type='submit'] {
+form#co2Form button[type='submit'],
+form#co2Form #emissionResult {
   grid-column: 1 / -1;
+}
+
+form#co2Form #emissionResult {
+  margin-top: 0.6rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-header);
+  color: var(--color-text);
+  font-weight: 600;
+  text-align: center;
 }
 
 /* Form: default grid item behavior for direct children */
