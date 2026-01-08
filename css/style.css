@@ -108,6 +108,26 @@ form#co2Form #emissionResult {
   text-align: center;
 }
 
+form#co2Form #emissionResult .result-equivalents {
+  margin-top: 0.6rem;
+  text-align: left;
+  font-weight: 500;
+}
+
+form#co2Form #emissionResult .result-equivalents-title {
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.4rem;
+}
+
+form#co2Form #emissionResult ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
 /* Form: default grid item behavior for direct children */
 form#co2Form > div {
   display: flex;

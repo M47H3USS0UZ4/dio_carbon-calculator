@@ -33,5 +33,6 @@ export function calculateEnvironmentalEquivalents(emissionKg) {
     light_bulb_hour: kg / ENVIRONMENTAL_EQUIVALENTS.light_bulb_hour,
     plastic_bag: kg / ENVIRONMENTAL_EQUIVALENTS.plastic_bag,
     water_liter: kg / ENVIRONMENTAL_EQUIVALENTS.water_liter,
+    km_carro_medio: kg / ENVIRONMENTAL_EQUIVALENTS.km_carro_medio,
   };
 }

@@ -12,8 +12,9 @@ export const TRANSPORT_RATES = {
 export const ENVIRONMENTAL_EQUIVALENTS = {
   trees_year: 21.0,
   smartphone_charge: 0.008,
-  kwh_energy: 0.0817,
+  kwh_energy: 0.5,
   light_bulb_hour: 0.011,
   plastic_bag: 0.01,
   water_liter: 0.0003,
+  km_carro_medio: 0.12,
 };

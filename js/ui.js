@@ -1,9 +1,17 @@
 import { TRANSPORT_RATES } from './config.js';
 import { BRAZIL_CAPITALS, getDistanceKm } from './routes-data.js';
-import { calculateEmissionKg } from './calculator.js';
+import { calculateEmissionKg, calculateEnvironmentalEquivalents } from './calculator.js';
 
 function formatKg(value) {
   return `${value.toFixed(2)} kg`;
+}
+
+function formatOneDecimal(value) {
+  return value.toFixed(1);
+}
+
+function formatRoundedInt(value) {
+  return String(Math.round(value));
 }
 
 function getSelectedRadioValue(name) {
@@ -87,11 +95,45 @@ export function bindFormSubmit({ formEl, resultEl }) {
 
     const perPassenger = Number.isFinite(passengers) && passengers > 0 ? emissionKg / passengers : null;
 
+    const equivalents = calculateEnvironmentalEquivalents(emissionKg);
+
     if (perPassenger === null) {
-      resultEl.textContent = `Emissão estimada: ${formatKg(emissionKg)} de CO2.`;
+      resultEl.innerHTML = `
+        <div class="result-summary">Emissão estimada: ${formatKg(emissionKg)} de CO2.</div>
+        ${
+          equivalents
+            ? `
+        <div class="result-equivalents" aria-label="Equivalências Ambientais">
+          <div class="result-equivalents-title">Equivalências Ambientais</div>
+          <ul>
+            <li>Árvores: <strong>${formatOneDecimal(equivalents.trees_year)}</strong></li>
+            <li>Cargas de Smartphone: <strong>${formatRoundedInt(equivalents.smartphone_charge)}</strong></li>
+            <li>kWh de energia: <strong>${formatOneDecimal(equivalents.kwh_energy)}</strong></li>
+            <li>Km rodados em carro médio: <strong>${formatRoundedInt(equivalents.km_carro_medio)}</strong></li>
+          </ul>
+        </div>`
+            : ''
+        }
+      `;
       return;
     }
 
-    resultEl.textContent = `Emissão estimada: ${formatKg(emissionKg)} de CO2 (${formatKg(perPassenger)} por passageiro).`;
+    resultEl.innerHTML = `
+      <div class="result-summary">Emissão estimada: ${formatKg(emissionKg)} de CO2 (${formatKg(perPassenger)} por passageiro).</div>
+      ${
+        equivalents
+          ? `
+      <div class="result-equivalents" aria-label="Equivalências Ambientais">
+        <div class="result-equivalents-title">Equivalências Ambientais</div>
+        <ul>
+          <li>Árvores: <strong>${formatOneDecimal(equivalents.trees_year)}</strong></li>
+          <li>Cargas de Smartphone: <strong>${formatRoundedInt(equivalents.smartphone_charge)}</strong></li>
+          <li>kWh de energia: <strong>${formatOneDecimal(equivalents.kwh_energy)}</strong></li>
+          <li>Km rodados em carro médio: <strong>${formatRoundedInt(equivalents.km_carro_medio)}</strong></li>
+        </ul>
+      </div>`
+          : ''
+      }
+    `;
   });
 }
