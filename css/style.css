@@ -78,17 +78,17 @@ form#co2Form {
   border-radius: 12px;
   box-shadow: var(--shadow);
   padding: 2rem;
-  max-width: 760px; /* increased max width */
+  max-width: 760px;
   width: 100%;
 
-  /* Two-column grid layout */
+  /* Form layout: two-column grid */
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.2rem;
   align-items: start;
 }
 
-/* Ensure headings, descriptions, transport group and submit button span full width */
+/* Form: make key children span full width (headings, description, transport, submit) */
 form#co2Form h2,
 form#co2Form #formDesc,
 form#co2Form fieldset,
@@ -96,20 +96,20 @@ form#co2Form button[type='submit'] {
   grid-column: 1 / -1;
 }
 
-/* Make each direct div a grid item that fills its cell */
+/* Form: default grid item behavior for direct children */
 form#co2Form > div {
   display: flex;
   flex-direction: column;
 }
 
-/* Put the checkbox row items inline and vertically centered */
+/* Checkbox row: inline layout for checkbox + label */
 .checkbox-row {
   display: flex;
   align-items: center;
   gap: 0.6rem;
 }
 
-/* On smaller screens, use single column */
+/* Responsive: switch form grid to single column under 600px */
 @media (max-width: 600px) {
   form#co2Form {
     grid-template-columns: 1fr;
@@ -240,7 +240,7 @@ form#co2Form button[type='submit']:focus {
   background: var(--color-primary-dark);
 }
 
-/* Transport radio group styling */
+/* Transport group: responsive grid of transport options */
 
 .transport-group {
   margin-top: 1rem;
@@ -331,7 +331,7 @@ form#co2Form button[type='submit']:focus {
   color: var(--color-danger-text);
 }
 
-/* Custom checkbox visuals for #roundTrip */
+/* Checkbox: custom visuals for #roundTrip input (hidden input + styled label) */
 #roundTrip {
   position: absolute;
   opacity: 0;
@@ -390,7 +390,7 @@ label[for='roundTrip']:hover::before {
   display: block;
 }
 
-/* Hover and active states for transport options */
+/* Transport: hover, focus and checked visual states for options */
 .transport-option:hover,
 .transport-option:has(input[type='radio']:hover),
 .transport-option:has(input[type='radio']:focus) {
