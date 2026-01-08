@@ -1,0 +1,259 @@
+@import 'reset.css';
+
+:root {
+  --font-family: 'Segoe UI', Arial, sans-serif;
+  --color-bg: #f6f8fa;
+  --color-surface: #ffffff;
+  --color-header: #eaf6ea;
+  --color-border: #d0e6d0;
+  --color-primary: #228b22;
+  --color-primary-dark: #176d16;
+  --color-text: #222222;
+  --color-muted: #444444;
+  --color-success: #d0e6d0;
+  --color-success-text: #228b22;
+  --color-warning: #fff3cd;
+  --color-warning-text: #b8860b;
+  --color-danger: #f8d7da;
+  --color-danger-text: #c82333;
+
+  --shadow: 0 2px 12px rgba(34, 139, 34, 0.08);
+  --shadow-light: 0 1px 4px rgba(34, 139, 34, 0.04);
+  --shadow-hover: 0 2px 8px rgba(34, 139, 34, 0.1);
+  --shadow-active: 0 2px 12px rgba(34, 139, 34, 0.15);
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--color-bg);
+  color: var(--color-text);
+  margin: 0;
+  min-height: 100vh;
+}
+
+header {
+  background: var(--color-header);
+  padding: 2rem 1rem 1rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid var(--color-border);
+}
+
+header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  font-size: 1.1rem;
+  color: var(--color-muted);
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+}
+
+form#co2Form {
+  background: var(--color-surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+form#co2Form h2 {
+  font-size: 1.4rem;
+  color: var(--color-primary);
+  margin-bottom: 0.2rem;
+}
+
+form#co2Form label:not(.transport-option label) {
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+  display: block;
+}
+
+form#co2Form input[type='number'],
+form#co2Form select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 1rem;
+  background: var(--color-bg);
+  margin-bottom: 0.5rem;
+}
+
+form#co2Form input[type='checkbox'] {
+  margin-right: 0.5rem;
+}
+
+form#co2Form fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+form#co2Form legend {
+  font-weight: 600;
+  color: #228b22;
+  margin-bottom: 0.5rem;
+}
+
+form#co2Form div {
+  display: flex;
+  flex-direction: column;
+}
+
+form#co2Form fieldset > div {
+  flex: 1 1 45%;
+  min-width: 120px;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+form#co2Form input[type='radio'] {
+  accent-color: var(--color-primary);
+}
+
+form#co2Form button[type='submit'] {
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 0.7rem 0.5rem;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: background 0.2s;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: normal;
+  word-break: break-word;
+}
+
+form#co2Form button[type='submit']:hover,
+form#co2Form button[type='submit']:focus {
+  background: var(--color-primary-dark);
+}
+
+/* Transport radio group styling */
+
+.transport-group {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.transport-option {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  background: var(--color-bg);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  box-shadow: var(--shadow-light);
+  transition:
+    box-shadow 0.2s,
+    border 0.2s,
+    background 0.2s;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.transport-option input[type='radio'] {
+  margin-right: 1rem;
+  accent-color: var(--color-primary);
+  transform: scale(1.2);
+  cursor: pointer;
+  align-self: flex-start;
+}
+.transport-option label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+.transport-option label > span {
+  display: block;
+  text-align: center;
+  margin: 0 auto;
+}
+.transport-icon {
+  font-size: 1.5rem;
+  width: max-content;
+}
+.transport-title {
+  font-weight: 600;
+  color: #228b22;
+  min-width: 0;
+  width: 100%;
+  margin-bottom: 0.1rem;
+}
+.transport-rate {
+  font-size: 0.98rem;
+  color: var(--color-muted);
+  background: var(--color-header);
+  border-radius: 4px;
+  padding: 0.2rem 0.5rem;
+  margin-left: 0;
+}
+.transport-sustainability {
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 4px;
+  padding: 0.2rem 0.6rem;
+  margin-left: 0;
+}
+.transport-sustainability.sustainable {
+  background: var(--color-success);
+  color: var(--color-success-text);
+}
+.transport-sustainability.medium {
+  background: var(--color-warning);
+  color: var(--color-warning-text);
+}
+.transport-sustainability.unsustainable {
+  background: var(--color-danger);
+  color: var(--color-danger-text);
+}
+
+/* Hover and active states for transport options */
+.transport-option:hover,
+.transport-option:has(input[type='radio']:hover),
+.transport-option:has(input[type='radio']:focus) {
+  background: var(--color-header);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--color-primary);
+}
+.transport-option:has(input[type='radio']:checked) {
+  background: var(--color-success);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-active);
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 1rem 0.2rem;
+  }
+  form#co2Form {
+    padding: 1rem;
+    max-width: 100%;
+  }
+}
