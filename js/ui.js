@@ -2,16 +2,54 @@ import { TRANSPORT_RATES } from './config.js';
 import { BRAZIL_CAPITALS, getDistanceKm } from './routes-data.js';
 import { calculateEmissionKg, calculateEnvironmentalEquivalents } from './calculator.js';
 
+const FORMAT_PT_BR_0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+const FORMAT_PT_BR_1 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const FORMAT_PT_BR_2 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
 function formatKg(value) {
-  return `${value.toFixed(2)} kg`;
+  return `${FORMAT_PT_BR_2.format(value)} kg`;
 }
 
 function formatOneDecimal(value) {
-  return value.toFixed(1);
+  return FORMAT_PT_BR_1.format(value);
 }
 
 function formatRoundedInt(value) {
-  return String(Math.round(value));
+  return FORMAT_PT_BR_0.format(Math.round(value));
+}
+
+function getImpactAnalysis(emissionKg) {
+  const kg = Number(emissionKg);
+  if (!Number.isFinite(kg) || kg < 0) return null;
+
+  if (kg <= 50) {
+    return {
+      label: 'Baixo',
+      className: 'result--low',
+      recommendations: ['Mantenha esse padrão de deslocamento.', 'Se possível, priorize opções mais sustentáveis.'],
+    };
+  }
+
+  if (kg <= 100) {
+    return {
+      label: 'Médio',
+      className: 'result--medium',
+      recommendations: [
+        'Considere transporte público ou compartilhado.',
+        'Avalie reduzir a frequência de viagens quando possível.',
+      ],
+    };
+  }
+
+  return {
+    label: 'Alto',
+    className: 'result--high',
+    recommendations: [
+      'Considere mudar o meio de transporte para uma opção mais eficiente.',
+      'Aumente a ocupação (carona) para diluir emissões por pessoa.',
+      'Reavalie rotas e frequência para reduzir a distância total.',
+    ],
+  };
 }
 
 function getSelectedRadioValue(name) {
@@ -68,6 +106,9 @@ export function bindDistanceAutofill({ originSelect, destinationSelect, distance
 }
 
 export function bindFormSubmit({ formEl, resultEl }) {
+  resultEl.hidden = true;
+  resultEl.innerHTML = '';
+
   formEl.addEventListener('submit', (event) => {
     event.preventDefault();
 
@@ -81,6 +122,8 @@ export function bindFormSubmit({ formEl, resultEl }) {
     const transportKey = getSelectedRadioValue('transport');
 
     if (!origin || !destination || !transportKey) {
+      resultEl.hidden = false;
+      resultEl.className = 'result result--message';
       resultEl.textContent = 'Preencha origem, destino e transporte.';
       return;
     }
@@ -89,6 +132,8 @@ export function bindFormSubmit({ formEl, resultEl }) {
     const emissionKg = calculateEmissionKg({ distanceKm, isRoundTrip, monthlyFrequency, rateKgPerKm });
 
     if (emissionKg === null || !Number.isFinite(emissionKg)) {
+      resultEl.hidden = false;
+      resultEl.className = 'result result--message';
       resultEl.textContent = 'Verifique os valores informados.';
       return;
     }
@@ -97,19 +142,41 @@ export function bindFormSubmit({ formEl, resultEl }) {
 
     const equivalents = calculateEnvironmentalEquivalents(emissionKg);
 
+    const impact = getImpactAnalysis(emissionKg);
+
+    resultEl.hidden = false;
+    resultEl.className = `result ${impact?.className || ''}`.trim();
+
     if (perPassenger === null) {
       resultEl.innerHTML = `
-        <div class="result-summary">Emissão estimada: ${formatKg(emissionKg)} de CO2.</div>
+        <div class="result-summary">
+          <div class="result-title">Resultado</div>
+          <div>Emissão estimada: <strong>${formatKg(emissionKg)}</strong> de CO2.</div>
+        </div>
+
         ${
           equivalents
             ? `
-        <div class="result-equivalents" aria-label="Equivalências Ambientais">
-          <div class="result-equivalents-title">Equivalências Ambientais</div>
-          <ul>
+        <div class="result-section" aria-label="Equivalências Ambientais">
+          <div class="result-section-title">Equivalências Ambientais</div>
+          <ul class="result-list">
             <li>Árvores: <strong>${formatOneDecimal(equivalents.trees_year)}</strong></li>
             <li>Cargas de Smartphone: <strong>${formatRoundedInt(equivalents.smartphone_charge)}</strong></li>
             <li>kWh de energia: <strong>${formatOneDecimal(equivalents.kwh_energy)}</strong></li>
             <li>Km rodados em carro médio: <strong>${formatRoundedInt(equivalents.km_carro_medio)}</strong></li>
+          </ul>
+        </div>`
+            : ''
+        }
+
+        ${
+          impact
+            ? `
+        <div class="result-section" aria-label="Análise de Impacto">
+          <div class="result-section-title">Análise de Impacto</div>
+          <div class="result-impact">Impacto: <strong>${impact.label}</strong></div>
+          <ul class="result-list">
+            ${impact.recommendations.map((r) => `<li>${r}</li>`).join('')}
           </ul>
         </div>`
             : ''
@@ -119,17 +186,34 @@ export function bindFormSubmit({ formEl, resultEl }) {
     }
 
     resultEl.innerHTML = `
-      <div class="result-summary">Emissão estimada: ${formatKg(emissionKg)} de CO2 (${formatKg(perPassenger)} por passageiro).</div>
+      <div class="result-summary">
+        <div class="result-title">Resultado</div>
+        <div>Emissão estimada: <strong>${formatKg(emissionKg)}</strong> de CO2 (<strong>${formatKg(perPassenger)}</strong> por passageiro).</div>
+      </div>
+
       ${
         equivalents
           ? `
-      <div class="result-equivalents" aria-label="Equivalências Ambientais">
-        <div class="result-equivalents-title">Equivalências Ambientais</div>
-        <ul>
+      <div class="result-section" aria-label="Equivalências Ambientais">
+        <div class="result-section-title">Equivalências Ambientais</div>
+        <ul class="result-list">
           <li>Árvores: <strong>${formatOneDecimal(equivalents.trees_year)}</strong></li>
           <li>Cargas de Smartphone: <strong>${formatRoundedInt(equivalents.smartphone_charge)}</strong></li>
           <li>kWh de energia: <strong>${formatOneDecimal(equivalents.kwh_energy)}</strong></li>
           <li>Km rodados em carro médio: <strong>${formatRoundedInt(equivalents.km_carro_medio)}</strong></li>
+        </ul>
+      </div>`
+          : ''
+      }
+
+      ${
+        impact
+          ? `
+      <div class="result-section" aria-label="Análise de Impacto">
+        <div class="result-section-title">Análise de Impacto</div>
+        <div class="result-impact">Impacto: <strong>${impact.label}</strong></div>
+        <ul class="result-list">
+          ${impact.recommendations.map((r) => `<li>${r}</li>`).join('')}
         </ul>
       </div>`
           : ''

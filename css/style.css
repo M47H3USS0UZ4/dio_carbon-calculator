@@ -108,24 +108,78 @@ form#co2Form #emissionResult {
   text-align: center;
 }
 
-form#co2Form #emissionResult .result-equivalents {
-  margin-top: 0.6rem;
-  text-align: left;
-  font-weight: 500;
+form#co2Form #emissionResult[hidden] {
+  display: none;
 }
 
-form#co2Form #emissionResult .result-equivalents-title {
-  font-weight: 700;
+form#co2Form #emissionResult.result {
+  text-align: left;
+  font-weight: 500;
+  border-width: 2px;
+  box-shadow: var(--shadow-light);
+}
+
+form#co2Form #emissionResult.result--low {
+  background: var(--color-success);
+  border-color: var(--color-success-text);
+}
+
+form#co2Form #emissionResult.result--medium {
+  background: var(--color-warning);
+  border-color: var(--color-warning-text);
+}
+
+form#co2Form #emissionResult.result--high {
+  background: var(--color-danger);
+  border-color: var(--color-danger-text);
+}
+
+form#co2Form #emissionResult.result--message {
+  background: var(--color-bg);
+  border-color: var(--color-border);
+  text-align: center;
+  font-weight: 600;
+}
+
+form#co2Form #emissionResult .result-title {
+  font-weight: 800;
   color: var(--color-primary);
+  margin-bottom: 0.35rem;
+}
+
+form#co2Form #emissionResult .result-summary {
+  display: grid;
+  gap: 0.2rem;
+}
+
+form#co2Form #emissionResult .result-impact {
+  margin-top: 0.35rem;
+}
+
+form#co2Form #emissionResult .result-section {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+form#co2Form #emissionResult .result-section-title {
+  font-weight: 700;
   margin-bottom: 0.4rem;
 }
 
-form#co2Form #emissionResult ul {
+form#co2Form #emissionResult .result-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   gap: 0.25rem;
+}
+
+@media (min-width: 600px) {
+  form#co2Form #emissionResult .result-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+  }
 }
 
 /* Form: default grid item behavior for direct children */
