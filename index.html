@@ -47,7 +47,7 @@
             required
           />
         </div>
-        <div>
+        <div class="checkbox-row">
           <input type="checkbox" id="roundTrip" name="roundTrip" aria-label="Ida e volta" />
           <label for="roundTrip">Ida e volta</label>
         </div>
@@ -68,73 +68,105 @@
           <div class="transport-option">
             <input type="radio" id="bike" name="transport" value="bike" required />
             <label for="bike">
-              <span class="transport-icon" aria-label="Bicicleta">🚲</span>
-              <span class="transport-title">Bicicleta</span>
-              <span class="transport-rate">0 g/KM</span>
-              <span class="transport-sustainability sustainable">Sustentável</span>
+              <div class="transport-top">
+                <span class="transport-icon" aria-hidden="true">🚲</span>
+                <span class="transport-title">Bicicleta</span>
+              </div>
+              <div class="transport-bottom">
+                <span class="transport-rate">0 g/KM</span>
+                <span class="transport-sustainability sustainable">Sustentável</span>
+              </div>
             </label>
           </div>
           <div class="transport-option">
             <input type="radio" id="electricCar" name="transport" value="electricCar" />
             <label for="electricCar">
-              <span class="transport-icon" aria-label="Carro Elétrico">⚡🚗</span>
-              <span class="transport-title">Carro Elétrico</span>
-              <span class="transport-rate">22 g/KM</span>
-              <span class="transport-sustainability sustainable">Sustentável</span>
+              <div class="transport-top">
+                <span class="transport-icon" aria-hidden="true">⚡🚗</span>
+                <span class="transport-title">Carro Elétrico</span>
+              </div>
+              <div class="transport-bottom">
+                <span class="transport-rate">22 g/KM</span>
+                <span class="transport-sustainability sustainable">Sustentável</span>
+              </div>
             </label>
           </div>
           <div class="transport-option">
             <input type="radio" id="train" name="transport" value="train" />
             <label for="train">
-              <span class="transport-icon" aria-label="Trem/Metrô">🚆</span>
-              <span class="transport-title">Trem/Metrô</span>
-              <span class="transport-rate">35 g/KM</span>
-              <span class="transport-sustainability sustainable">Sustentável</span>
+              <div class="transport-top">
+                <span class="transport-icon" aria-hidden="true">🚆</span>
+                <span class="transport-title">Trem/Metrô</span>
+              </div>
+              <div class="transport-bottom">
+                <span class="transport-rate">35 g/KM</span>
+                <span class="transport-sustainability sustainable">Sustentável</span>
+              </div>
             </label>
           </div>
           <div class="transport-option">
             <input type="radio" id="hybridCar" name="transport" value="hybridCar" />
             <label for="hybridCar">
-              <span class="transport-icon" aria-label="Carro Híbrido">🔋🚗</span>
-              <span class="transport-title">Carro Híbrido</span>
-              <span class="transport-rate">51 g/KM</span>
-              <span class="transport-sustainability medium">Médio</span>
+              <div class="transport-top">
+                <span class="transport-icon" aria-hidden="true">🔋🚗</span>
+                <span class="transport-title">Carro Híbrido</span>
+              </div>
+              <div class="transport-bottom">
+                <span class="transport-rate">51 g/KM</span>
+                <span class="transport-sustainability medium">Médio</span>
+              </div>
             </label>
           </div>
           <div class="transport-option">
             <input type="radio" id="bus" name="transport" value="bus" />
             <label for="bus">
-              <span class="transport-icon" aria-label="Ônibus">🚌</span>
-              <span class="transport-title">Ônibus</span>
-              <span class="transport-rate">75 g/KM</span>
-              <span class="transport-sustainability medium">Médio</span>
+              <div class="transport-top">
+                <span class="transport-icon" aria-hidden="true">🚌</span>
+                <span class="transport-title">Ônibus</span>
+              </div>
+              <div class="transport-bottom">
+                <span class="transport-rate">75 g/KM</span>
+                <span class="transport-sustainability medium">Médio</span>
+              </div>
             </label>
           </div>
           <div class="transport-option">
             <input type="radio" id="plane" name="transport" value="plane" />
             <label for="plane">
-              <span class="transport-icon" aria-label="Avião">✈️</span>
-              <span class="transport-title">Avião</span>
-              <span class="transport-rate">123 g/KM</span>
-              <span class="transport-sustainability unsustainable">Pouco Sustentável</span>
+              <div class="transport-top">
+                <span class="transport-icon" aria-hidden="true">✈️</span>
+                <span class="transport-title">Avião</span>
+              </div>
+              <div class="transport-bottom">
+                <span class="transport-rate">123 g/KM</span>
+                <span class="transport-sustainability unsustainable">Pouco Sustentável</span>
+              </div>
             </label>
           </div>
           <div class="transport-option">
             <input type="radio" id="motorcycle" name="transport" value="motorcycle" />
             <label for="motorcycle">
-              <span class="transport-icon" aria-label="Motocicleta">🏍️</span>
-              <span class="transport-title">Motocicleta</span>
-              <span class="transport-rate">130 g/KM</span>
-              <span class="transport-sustainability unsustainable">Pouco Sustentável</span>
+              <div class="transport-top">
+                <span class="transport-icon" aria-hidden="true">🏍️</span>
+                <span class="transport-title">Motocicleta</span>
+              </div>
+              <div class="transport-bottom">
+                <span class="transport-rate">130 g/KM</span>
+                <span class="transport-sustainability unsustainable">Pouco Sustentável</span>
+              </div>
             </label>
           </div>
           <div class="transport-option">
             <input type="radio" id="gasolineCar" name="transport" value="gasolineCar" />
             <label for="gasolineCar">
-              <span class="transport-icon" aria-label="Carro Gasolina">🚗</span>
-              <span class="transport-title">Carro Gasolina</span>
-              <span class="transport-rate">148 g/KM</span>
-              <span class="transport-sustainability unsustainable">Pouco Sustentável</span>
+              <div class="transport-top">
+                <span class="transport-icon" aria-hidden="true">🚗</span>
+                <span class="transport-title">Carro Gasolina</span>
+              </div>
+              <div class="transport-bottom">
+                <span class="transport-rate">148 g/KM</span>
+                <span class="transport-sustainability unsustainable">Pouco Sustentável</span>
+              </div>
             </label>
           </div>
         </fieldset>
