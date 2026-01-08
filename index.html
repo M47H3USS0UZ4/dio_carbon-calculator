@@ -3,7 +3,143 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Calculadora de Emissão de CO2</title>
+    <link rel="stylesheet" href="css/style.css" />
   </head>
-  <body></body>
+  <body>
+    <header>
+      <h1><span aria-label="folha" role="img">🍃</span> Calculadora de Emissão de CO2</h1>
+      <p id="subtitle">Calcule a quantidade de CO2 emitida em suas viagens e ajude a preservar o meio ambiente.</p>
+    </header>
+    <main>
+      <form id="co2Form" aria-labelledby="formTitle" aria-describedby="formDesc">
+        <h2 id="formTitle">Calcule sua emissão de CO2</h2>
+        <p id="formDesc">Preencha os dados abaixo para estimar a emissão de CO2 da sua viagem.</p>
+        <div>
+          <label for="origin">Origem</label>
+          <select id="origin" name="origin" aria-label="Origem" required></select>
+        </div>
+        <div>
+          <label for="destination">Destino</label>
+          <select id="destination" name="destination" aria-label="Destino" required></select>
+        </div>
+        <div>
+          <label for="distance">Distância (KM)</label>
+          <input
+            type="number"
+            id="distance"
+            name="distance"
+            min="1"
+            step="0.1"
+            aria-label="Distância em quilômetros"
+            required
+          />
+        </div>
+        <div>
+          <label for="passengers">Passageiros</label>
+          <input
+            type="number"
+            id="passengers"
+            name="passengers"
+            min="1"
+            step="1"
+            aria-label="Número de passageiros"
+            required
+          />
+        </div>
+        <div>
+          <input type="checkbox" id="roundTrip" name="roundTrip" aria-label="Ida e volta" />
+          <label for="roundTrip">Ida e volta</label>
+        </div>
+        <div>
+          <label for="monthlyFrequency">Frequência Mensal</label>
+          <input
+            type="number"
+            id="monthlyFrequency"
+            name="monthlyFrequency"
+            min="1"
+            step="1"
+            aria-label="Frequência mensal"
+            required
+          />
+        </div>
+        <fieldset aria-labelledby="transportTitle" class="transport-group">
+          <legend id="transportTitle">Transporte</legend>
+          <div class="transport-option">
+            <input type="radio" id="bike" name="transport" value="bike" required />
+            <label for="bike">
+              <span class="transport-icon" aria-label="Bicicleta">🚲</span>
+              <span class="transport-title">Bicicleta</span>
+              <span class="transport-rate">0 g/KM</span>
+              <span class="transport-sustainability sustainable">Sustentável</span>
+            </label>
+          </div>
+          <div class="transport-option">
+            <input type="radio" id="electricCar" name="transport" value="electricCar" />
+            <label for="electricCar">
+              <span class="transport-icon" aria-label="Carro Elétrico">⚡🚗</span>
+              <span class="transport-title">Carro Elétrico</span>
+              <span class="transport-rate">22 g/KM</span>
+              <span class="transport-sustainability sustainable">Sustentável</span>
+            </label>
+          </div>
+          <div class="transport-option">
+            <input type="radio" id="train" name="transport" value="train" />
+            <label for="train">
+              <span class="transport-icon" aria-label="Trem/Metrô">🚆</span>
+              <span class="transport-title">Trem/Metrô</span>
+              <span class="transport-rate">35 g/KM</span>
+              <span class="transport-sustainability sustainable">Sustentável</span>
+            </label>
+          </div>
+          <div class="transport-option">
+            <input type="radio" id="hybridCar" name="transport" value="hybridCar" />
+            <label for="hybridCar">
+              <span class="transport-icon" aria-label="Carro Híbrido">🔋🚗</span>
+              <span class="transport-title">Carro Híbrido</span>
+              <span class="transport-rate">51 g/KM</span>
+              <span class="transport-sustainability medium">Médio</span>
+            </label>
+          </div>
+          <div class="transport-option">
+            <input type="radio" id="bus" name="transport" value="bus" />
+            <label for="bus">
+              <span class="transport-icon" aria-label="Ônibus">🚌</span>
+              <span class="transport-title">Ônibus</span>
+              <span class="transport-rate">75 g/KM</span>
+              <span class="transport-sustainability medium">Médio</span>
+            </label>
+          </div>
+          <div class="transport-option">
+            <input type="radio" id="plane" name="transport" value="plane" />
+            <label for="plane">
+              <span class="transport-icon" aria-label="Avião">✈️</span>
+              <span class="transport-title">Avião</span>
+              <span class="transport-rate">123 g/KM</span>
+              <span class="transport-sustainability unsustainable">Pouco Sustentável</span>
+            </label>
+          </div>
+          <div class="transport-option">
+            <input type="radio" id="motorcycle" name="transport" value="motorcycle" />
+            <label for="motorcycle">
+              <span class="transport-icon" aria-label="Motocicleta">🏍️</span>
+              <span class="transport-title">Motocicleta</span>
+              <span class="transport-rate">130 g/KM</span>
+              <span class="transport-sustainability unsustainable">Pouco Sustentável</span>
+            </label>
+          </div>
+          <div class="transport-option">
+            <input type="radio" id="gasolineCar" name="transport" value="gasolineCar" />
+            <label for="gasolineCar">
+              <span class="transport-icon" aria-label="Carro Gasolina">🚗</span>
+              <span class="transport-title">Carro Gasolina</span>
+              <span class="transport-rate">148 g/KM</span>
+              <span class="transport-sustainability unsustainable">Pouco Sustentável</span>
+            </label>
+          </div>
+        </fieldset>
+        <button type="submit" id="calculateBtn">Calcular Emissões</button>
+      </form>
+    </main>
+  </body>
 </html>
