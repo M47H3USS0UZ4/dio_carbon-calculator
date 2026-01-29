@@ -1,0 +1,7 @@
+{
+  "testEnvironment": "node",
+  "transform": {},
+  "testMatch": ["**/tests/**/*.test.js"],
+  "collectCoverageFrom": ["src/**/*.js", "!src/vendor/**"],
+  "coveragePathIgnorePatterns": ["/node_modules/", "/src/vendor/"]
+}

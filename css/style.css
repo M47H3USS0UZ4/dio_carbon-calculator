@@ -1,7 +1,7 @@
-@import 'reset.css';
+@import "reset.css";
 
 :root {
-  --font-family: 'Segoe UI', Arial, sans-serif;
+  --font-family: "Segoe UI", Arial, sans-serif;
   --color-bg: #f6f8fa;
   --color-surface: #ffffff;
   --color-header: #eaf6ea;
@@ -32,7 +32,11 @@ body {
 }
 
 header {
-  background: linear-gradient(180deg, var(--color-header), rgba(234, 246, 234, 0.95));
+  background: linear-gradient(
+    180deg,
+    var(--color-header),
+    rgba(234, 246, 234, 0.95)
+  );
   padding: 2.4rem 1rem 1.4rem;
   text-align: center;
   border-bottom: 1px solid rgba(208, 230, 208, 0.6);
@@ -52,7 +56,7 @@ header h1 {
   letter-spacing: 0.2px;
 }
 
-header h1 span[role='img'] {
+header h1 span[role="img"] {
   font-size: 1.6rem;
   line-height: 1;
   transform: translateY(-1px);
@@ -92,7 +96,7 @@ form#co2Form {
 form#co2Form h2,
 form#co2Form #formDesc,
 form#co2Form fieldset,
-form#co2Form button[type='submit'],
+form#co2Form button[type="submit"],
 form#co2Form #emissionResult {
   grid-column: 1 / -1;
 }
@@ -214,9 +218,9 @@ form#co2Form label:not(.transport-option label) {
   display: block;
 }
 
-form#co2Form input[type='number'],
+form#co2Form input[type="number"],
 form#co2Form select,
-form#co2Form input[type='text'] {
+form#co2Form input[type="text"] {
   width: 100%;
   padding: 0.6rem 0.5rem;
   border: 1px solid var(--color-border);
@@ -230,23 +234,23 @@ form#co2Form input[type='text'] {
     transform 0.06s ease;
 }
 
-form#co2Form input[type='number']:hover,
+form#co2Form input[type="number"]:hover,
 form#co2Form select:hover,
-form#co2Form input[type='text']:hover {
+form#co2Form input[type="text"]:hover {
   border-color: var(--color-primary);
   box-shadow: var(--shadow-light);
   transform: translateY(-1px);
 }
 
-form#co2Form input[type='number']:active,
+form#co2Form input[type="number"]:active,
 form#co2Form select:active,
-form#co2Form input[type='text']:active {
+form#co2Form input[type="text"]:active {
   transform: translateY(0);
 }
 
-form#co2Form input[type='number']:focus-visible,
+form#co2Form input[type="number"]:focus-visible,
 form#co2Form select:focus-visible,
-form#co2Form input[type='text']:focus-visible {
+form#co2Form input[type="text"]:focus-visible {
   outline: none;
   border-color: var(--color-primary);
   box-shadow: var(--shadow-hover);
@@ -266,7 +270,7 @@ form#co2Form select {
   background-repeat: no-repeat;
 }
 
-form#co2Form input[type='checkbox'] {
+form#co2Form input[type="checkbox"] {
   margin-right: 0.5rem;
 }
 
@@ -298,11 +302,11 @@ form#co2Form fieldset > div {
   gap: 0.4rem;
 }
 
-form#co2Form input[type='radio'] {
+form#co2Form input[type="radio"] {
   accent-color: var(--color-primary);
 }
 
-form#co2Form button[type='submit'] {
+form#co2Form button[type="submit"] {
   background: var(--color-primary);
   color: #fff;
   font-size: 1.1rem;
@@ -321,8 +325,8 @@ form#co2Form button[type='submit'] {
   word-break: break-word;
 }
 
-form#co2Form button[type='submit']:hover,
-form#co2Form button[type='submit']:focus {
+form#co2Form button[type="submit"]:hover,
+form#co2Form button[type="submit"]:focus {
   background: var(--color-primary-dark);
 }
 
@@ -350,7 +354,7 @@ form#co2Form button[type='submit']:focus {
   border: 2px solid transparent;
   cursor: pointer;
 }
-.transport-option input[type='radio'] {
+.transport-option input[type="radio"] {
   margin-right: 1rem;
   accent-color: var(--color-primary);
   transform: scale(1.18);
@@ -424,14 +428,14 @@ form#co2Form button[type='submit']:focus {
   width: 0;
   height: 0;
 }
-label[for='roundTrip'] {
+label[for="roundTrip"] {
   position: relative;
   padding-left: 1.9rem;
   cursor: pointer;
   user-select: none;
 }
-label[for='roundTrip']::before {
-  content: '';
+label[for="roundTrip"]::before {
+  content: "";
   position: absolute;
   left: 0;
   top: 50%;
@@ -447,8 +451,8 @@ label[for='roundTrip']::before {
     background 0.12s ease,
     box-shadow 0.12s ease;
 }
-label[for='roundTrip']::after {
-  content: '✔';
+label[for="roundTrip"]::after {
+  content: "✔";
   position: absolute;
   left: 0.18rem;
   top: 50%;
@@ -457,34 +461,34 @@ label[for='roundTrip']::after {
   color: #fff;
   display: none;
 }
-label[for='roundTrip']:hover::before {
+label[for="roundTrip"]:hover::before {
   border-color: var(--color-primary);
   box-shadow: 0 1px 6px rgba(34, 139, 34, 0.06);
 }
-#roundTrip:focus + label[for='roundTrip']::before {
+#roundTrip:focus + label[for="roundTrip"]::before {
   box-shadow: 0 0 0 4px rgba(34, 139, 34, 0.12);
   border-color: var(--color-primary);
 }
-#roundTrip:hover + label[for='roundTrip']::before {
+#roundTrip:hover + label[for="roundTrip"]::before {
   border-color: var(--color-primary);
 }
-#roundTrip:checked + label[for='roundTrip']::before {
+#roundTrip:checked + label[for="roundTrip"]::before {
   background: var(--color-primary);
   border-color: var(--color-primary);
 }
-#roundTrip:checked + label[for='roundTrip']::after {
+#roundTrip:checked + label[for="roundTrip"]::after {
   display: block;
 }
 
 /* Transport: hover, focus and checked visual states for options */
 .transport-option:hover,
-.transport-option:has(input[type='radio']:hover),
-.transport-option:has(input[type='radio']:focus) {
+.transport-option:has(input[type="radio"]:hover),
+.transport-option:has(input[type="radio"]:focus) {
   background: var(--color-header);
   box-shadow: var(--shadow-hover);
   border-color: var(--color-primary);
 }
-.transport-option:has(input[type='radio']:checked) {
+.transport-option:has(input[type="radio"]:checked) {
   background: var(--color-success);
   border-color: var(--color-primary);
   box-shadow: var(--shadow-active);
@@ -505,4 +509,49 @@ label[for='roundTrip']:hover::before {
   .transport-option {
     padding: 0.7rem 0.6rem;
   }
+}
+
+/* Ajustes de layout para seções de entrada e resultados */
+section.inputs,
+section.results {
+  background: var(--color-surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+section.results h2 {
+  font-size: 1.3rem;
+  color: var(--color-primary);
+  margin-bottom: 0.6rem;
+}
+
+#summary {
+  margin-top: 0.6rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+#summary li {
+  background: var(--color-header);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+}
+
+#chart {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 0.4rem;
+}
+
+section.inputs label {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+section.inputs input,
+section.inputs select {
+  margin-top: 0.25rem;
 }

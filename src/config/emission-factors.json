@@ -1,0 +1,11 @@
+{
+  "car": { "g_per_km": 171, "per_passenger": true },
+  "bus": { "g_per_km": 104, "per_passenger": true },
+  "train": { "g_per_km": 41, "per_passenger": true },
+  "flight": {
+    "g_per_km": 255,
+    "rf_factor": 1.9,
+    "class_multipliers": { "economy": 1.0, "business": 1.5 },
+    "per_passenger": true
+  }
+}

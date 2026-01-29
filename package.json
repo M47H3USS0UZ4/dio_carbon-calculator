@@ -1,0 +1,22 @@
+{
+  "name": "dio-carbon-calculator",
+  "version": "1.0.0",
+  "description": "Calculadora de Emissões de CO2 por Modal de Transporte",
+  "type": "module",
+  "main": "index.html",
+  "scripts": {
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
+    "test:watch": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --watch"
+  },
+  "keywords": [
+    "carbon",
+    "emissions",
+    "calculator",
+    "transport"
+  ],
+  "author": "DIO",
+  "license": "MIT",
+  "devDependencies": {
+    "jest": "^29.5.0"
+  }
+}
