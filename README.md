@@ -1,41 +1,59 @@
-# Carbon Calculator - Brazil
+# 🌿 Calculadora EcoTrip — Simulador de Impacto Ambiental
 
-A small, browser-based CO₂ emissions calculator for trips in Brazil.
-It lets you pick origin/destination (Brazilian state capitals), auto-fills the distance, and estimates total CO₂ emissions based on the chosen transport mode. It also shows environmental equivalents and a simple impact analysis with recommendations.
+![Status do Projeto](https://img.shields.io/badge/Status-Concluído-brightgreen)
+[![DIO Bootcamp](https://img.shields.io/badge/DIO-Bootcamp-blue)](https://www.dio.me/)
+[![Tests](https://img.shields.io/badge/Tests-26%20Passed-success)](tests/)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-## 📚 Features
+> **Nota:** Este projeto é uma evolução (fork) robusta da calculadora de carbono original, refatorada com Arquitetura Limpa, Testes Unitários e integração de APIs reais.
 
-- Select origin and destination from all Brazilian capitals
-- Auto-calculates distance (with a road-distance approximation and specific route overrides)
-- Transport-mode emission factors (g/km) driven by a single configuration file
-- Calculates total CO₂ emissions (supports round trip and monthly frequency)
-- Shows environmental equivalents (trees, smartphone charges, kWh, and “average car km”)
-- Impact analysis (Low/Medium/High) with recommendations
+---
 
-## 🚀 Built With
+## 📖 Sobre o Projeto
 
-- HTML5
-- CSS3 (responsive layout + design tokens via CSS variables)
-- Vanilla JavaScript (ES Modules)
+A **Calculadora EcoTrip** é uma aplicação web desenvolvida durante o Bootcamp **"GitHub Copilot - Código na Prática"** da DIO. O objetivo foi transformar um script simples numa aplicação profissional para comparar a pegada de carbono (CO₂) de diferentes meios de transporte (Carro, Autocarro, Comboio e Avião).
 
-## 🛠️ Project Setup
+Diferente da versão original estática, esta versão utiliza **geocodificação real** e algoritmos precisos para estimar o impacto ambiental de viagens entre quaisquer cidades.
 
-This is a static project (no build step required).
+---
 
-Option A — Open directly:
+## 🚀 Funcionalidades Principais
 
-1. Open `index.html` in your browser.
+- 🌍 **Geocodificação Automática:** Integração com a API **Nominatim (OpenStreetMap)** para converter nomes de cidades em coordenadas (Lat/Lon).
+- 📏 **Cálculo de Precisão:** Uso da fórmula de **Haversine** para calcular a distância geodésica real.
+- ✈️ **Lógica de Voo Avançada:**
+  - Considera o **Fator de Forçamento Radiativo (RF)** (impacto extra de emissões em altitude).
+  - Diferenciação entre **Classe Económica** e **Executiva** (Business Class emite ~1.5x mais).
+- 📊 **Visualização de Dados:** Gráficos interativos gerados com **Chart.js**.
+- 🧪 **Confiabilidade:** 100% de cobertura de testes unitários nas lógicas de emissão e distância.
 
-Option B — Run with a local server (recommended):
+---
 
-1. Use any local server (for example, the VS Code extension “Live Server”).
-2. Start the server from the project root and open the provided local URL.
+## 🛠️ Tecnologias Utilizadas
 
-## 🤝 Contributing
+- **Core:** HTML5, CSS3 (Variáveis CSS & Reset), JavaScript (ES6 Modules).
+- **APIs & Libs:**
+  - [Nominatim API](https://nominatim.org/) (Geocoding)
+  - [Chart.js](https://www.chartjs.org/) (Visualização)
+  - [Leaflet](https://leafletjs.com/) (Mapas - preparado para integração)
+- **Qualidade & Testes:**
+  - [Jest](https://jestjs.io/) (Testes Unitários)
+  - GitHub Actions (CI/CD)
 
-Contributions, issues, and feature requests are welcome! Feel free to check
-the [issues page](https://github.com/Barata-Ribeiro/dio_carbon-calculator/issues) if you want to contribute.
+---
 
-## 📜 License
+## 📂 Estrutura do Projeto
 
-This project is free software available under the [MIT](LICENSE) license.
+A arquitetura foi refatorada para separar responsabilidades:
+
+```bash
+dio_carbon-calculator/
+├── src/
+│   ├── config/       # Configurações (fatores de emissão JSON)
+│   ├── services/     # Lógica de negócio (Cálculos de distância e CO2)
+│   └── utils/        # Formatadores e utilitários
+├── js/               # Controladores de UI e integração com APIs
+├── css/              # Estilos responsivos
+├── tests/            # Testes automatizados (Jest)
+└── index.html        # Entry point
+```
