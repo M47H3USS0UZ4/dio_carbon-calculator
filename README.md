@@ -57,3 +57,8 @@ dio_carbon-calculator/
 ├── tests/            # Testes automatizados (Jest)
 └── index.html        # Entry point
 ```
+
+## 👥 Créditos
+
+- **Projeto Base (Fork):** [Barata-Ribeiro/dio_carbon-calculator](https://github.com/Barata-Ribeiro/dio_carbon-calculator)
+- **Inspiração UI/APIs:** [Marilena-C/Travel-Planner_Project1](https://github.com/Marilena-C/Travel-Planner_Project1) (Eco-trip app)
