@@ -51,7 +51,6 @@ dio_carbon-calculator/
 ├── src/
 │   ├── config/       # Configurações (fatores de emissão JSON)
 │   ├── services/     # Lógica de negócio (Cálculos de distância e CO2)
-│   └── utils/        # Formatadores e utilitários
 ├── js/               # Controladores de UI e integração com APIs
 ├── css/              # Estilos responsivos
 ├── tests/            # Testes automatizados (Jest)
